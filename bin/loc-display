@@ -23,27 +23,25 @@ xrandr-toggle() {
   fi
 }
 
-while [[ $# -gt 0 ]]; do
-  case $1 in
-    -s|--single)
-      xrandr-single
-      exit 0
-      ;;
-    -d|--double)
-      xrandr-double
-      exit 0
-      ;;
-    -t|--toggle)
-      xrandr-toggle
-      exit 0
-      ;;
-    -*|--*)
-      echo "Unknown option $1"
-      exit 1
-      ;;
-    *)
-      xrandr-toggle
-      ;;
-  esac
-done
+case $1 in
+  -s|--single)
+    xrandr-single
+    exit 0
+    ;;
+  -d|--double)
+    xrandr-double
+    exit 0
+    ;;
+  -t|--toggle)
+    xrandr-toggle
+    exit 0
+    ;;
+  -*|--*)
+    echo "Unknown option $1"
+    exit 1
+    ;;
+  *)
+    xrandr-toggle
+    ;;
+esac
 
