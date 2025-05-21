@@ -1,0 +1,50 @@
+From USB boot, following [this guide].
+Before pacstrap, probably need to run `pacman -Sy archlinux-keyring` if old USB stick.
+Also; `rmmod pcspkr`.
+
+[this guide]: https://blog.bespinian.io/posts/installing-arch-linux-on-uefi-with-full-disk-encryption/
+
+```
+ln -sf /usr/share/zoneinfo/Europe/Oslo /etc/localtime
+hwclock --systohc
+vim /etc/locale.gen
+locale-gen
+echo 'LANG=en_US.UTF-8' > /etc/locale.conf
+echo COOLHOST > /etc/hostname
+vim /etc/hosts
+passwd
+vim /etc/mkinitcpio.conf
+mkinitcpio -P
+pacman -S efibootmgr amd-ucode less
+filefrag -v /swapfile | less # 4161536
+uuiddisk=$(blkid -s UUID -o value /dev/nvme0n1p2)
+efibootmgr --disk /dev/nvme0n1 --part 1 --create --label "Arch Linux" --loader /vmlinuz-linux --unicode "cryptdevice=UUID:${uuiddisk}:root root=/dev/mapper/root resume=/dev/mapper/root resume_offset=4161536 rw initrd=\amd-ucode.img initrd=\initramfs-linux.img" --verbose
+pacman -S iwd
+systemctl enable systemd-networkd.service
+systemctl enable systemd-resolved.service
+systemctl enable iwd.service
+tee /etc/systemd/network/25-wireless.network <<'EOF'
+[Match]
+Name=wlan0
+
+[Network]
+DHCP=yes
+MulticastDNS=resolve
+IgnoreCarrierLoss=3s
+EOF
+
+tee /etc/systemd/network/20-wired.network <<'EOF'
+[Match]
+Name=enp*
+
+[Network]
+DHCP=yes
+MulticastDNS=resolve
+EOF
+
+ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+
+EDITOR=vim visudo
+useradd --create-home --groups wheel NEWUSER
+passwd NEWUSER
+```
