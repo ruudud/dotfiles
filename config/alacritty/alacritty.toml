@@ -53,3 +53,8 @@ foreground = "0xc0c5ce"
 [font]
 size = 10.0
 normal = { family = "Inconsolata", style = "Regular" }
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

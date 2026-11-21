@@ -7,7 +7,7 @@ spkr_audio_device="$(echo $audio_devices | grep '_output')"
 mic_audio_device="$(echo $audio_devices | grep '_input')"
 spkr_fl="${base_fname}-spkr.wav" 
 mic_fl="${base_fname}-mic.wav" 
-result_fl="${base_fname}.ogg" 
+result_fl="${base_fname}.mp3"
 
 quitfn() {
   kill -INT $spkr_pid
