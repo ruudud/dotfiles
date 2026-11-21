@@ -6,7 +6,7 @@ links=(
   fonts profile xinitrc Xresources bashrc XCompose
   vim vimrc screenrc tmux.conf gitconfig
   i3 config/alacritty config/dunst config/fontconfig curlrc
-  config/mimeapps.list config/camset
+  config/mimeapps.list
 )
 
 packages="dmenu i3-wm i3lock i3status xorg-server xorg-xinit\
@@ -22,7 +22,7 @@ packages="dmenu i3-wm i3lock i3status xorg-server xorg-xinit\
   bash bash-completion curl wget vim git rsync jq\
   openssh tmux tmuxp htop"
 
-aurpackages="x11-emoji-picker camset light"
+aurpackages="x11-emoji-picker light"
 
 read -r -n1 -p "Symlink config files to $HOME (overwriting)? (y/n)" symlink_answer
 echo ""
