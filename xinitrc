@@ -13,7 +13,7 @@ feh --bg-fill ~/Pictures/bg.png
 xautolock -time 5 -locker 'i3lock -e -c 141414 -i ~/Pictures/lock.png' &
 ~/dotfiles/bin/lights-on -o 'xautolock -enable' -f 'xautolock -disable' &
 
-xss-lock -l -- i3lock -e -c 141414 -i ~/Pictures/lock.png &
+xss-lock -l -- i3lock -n -e -c 141414 -i ~/Pictures/lock.png &
 
 [[ -f ~/dotfiles/bin/toggle-touchpad ]] && ~/dotfiles/bin/toggle-touchpad
 
